@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>egg, exactly. — Voice Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <h1>egg, exactly.</h1>
+          <span class="brand-tag">Voice Assistant</span>
+        </div>
+        <p class="spec-note">
+          Large, fridge-cold eggs lowered into gently boiling water.
+        </p>
+      </header>
+
+      <main class="grid">
+        <section class="card timer-card" aria-label="Egg timer countdown">
+          <div id="phase-pill" class="phase-pill" data-phase="idle">Ready</div>
+
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-track" cx="100" cy="100" r="86" />
+              <circle
+                id="ring-progress"
+                class="ring-progress"
+                data-phase="idle"
+                cx="100"
+                cy="100"
+                r="86"
+                stroke-dasharray="540.35"
+                stroke-dashoffset="540.35"
+              />
+            </svg>
+            <div class="ring-center">
+              <div id="clock-readout" class="clock-readout" aria-live="off">00:00</div>
+              <div id="clock-sub" class="clock-sub">Say soft, medium, or hard</div>
+            </div>
+          </div>
+
+          <div class="preset-row" role="group" aria-label="Egg doneness presets">
+            <button type="button" class="preset-btn" data-preset="soft" aria-pressed="false">
+              <span class="preset-name">Soft</span>
+              <span class="preset-time">6 min</span>
+              <span class="preset-desc">runny &amp; golden</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="medium" aria-pressed="false">
+              <span class="preset-name">Medium</span>
+              <span class="preset-time">8 min</span>
+              <span class="preset-desc">jammy centre</span>
+            </button>
+            <button type="button" class="preset-btn" data-preset="hard" aria-pressed="false">
+              <span class="preset-name">Hard</span>
+              <span class="preset-time">11 min</span>
+              <span class="preset-desc">firm all the way</span>
+            </button>
+          </div>
+
+          <div class="control-row">
+            <button type="button" id="btn-ice-bath" class="btn btn-ice">
+              Start 2-min ice bath
+            </button>
+            <button type="button" id="btn-pause-resume" class="btn" disabled>
+              Pause
+            </button>
+            <button type="button" id="btn-stop-alarm" class="btn btn-alert" hidden>
+              Stop alarm
+            </button>
+            <button type="button" id="btn-cancel" class="btn" disabled>
+              Cancel
+            </button>
+          </div>
+
+          <p class="ice-note">
+            The 2-minute ice bath never auto-starts — trigger it by voice or button once the eggs leave the pot.
+          </p>
+        </section>
+
+        <section class="card voice-card" aria-label="Voice controls and text fallback">
+          <h2>Hands-free voice control</h2>
+          <p class="voice-subtitle">
+            Use push-to-talk (shortcut: <strong>V</strong>), switch on continuous listening, or type any voice command below.
+          </p>
+
+          <div class="voice-controls">
+            <button
+              type="button"
+              id="btn-ptt"
+              class="btn btn-primary mic-btn"
+              data-listening="false"
+            >
+              <span class="mic-dot" aria-hidden="true"></span>
+              <span id="ptt-label">Push to talk</span>
+            </button>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-continuous" />
+              Continuous listening
+            </label>
+
+            <label class="toggle-label">
+              <input type="checkbox" id="toggle-tts" checked />
+              Spoken replies
+            </label>
+          </div>
+
+          <div id="speech-banner" class="speech-banner" data-state="ready" role="status">
+            Checking browser speech support…
+          </div>
+
+          <form id="command-form" class="command-form" autocomplete="off">
+            <label for="command-input" class="sr-only" hidden>Voice command</label>
+            <input
+              id="command-input"
+              class="command-input"
+              type="text"
+              placeholder="Type a command, e.g. 'start medium egg' or 'how much time left'"
+            />
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+
+          <div class="chips" aria-label="Example voice utterances">
+            <button type="button" class="chip" data-utterance="soft boiled">“soft boiled”</button>
+            <button type="button" class="chip" data-utterance="start medium egg">“start medium egg”</button>
+            <button type="button" class="chip" data-utterance="hard">“hard”</button>
+            <button type="button" class="chip" data-utterance="how much time left">“how much time left”</button>
+            <button type="button" class="chip" data-utterance="pause">“pause”</button>
+            <button type="button" class="chip" data-utterance="resume">“resume”</button>
+            <button type="button" class="chip" data-utterance="start ice bath">“start ice bath”</button>
+            <button type="button" class="chip" data-utterance="stop alarm">“stop alarm”</button>
+          </div>
+
+          <div id="transcript-log" class="transcript-log" aria-live="polite" aria-label="Assistant dialog">
+            <div class="log-entry assistant">
+              <span class="log-role">Assistant</span>
+              Ready for your eggs. Say “soft boiled” (6 min), “medium” (8 min), or “hard” (11 min).
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

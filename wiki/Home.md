@@ -1,10 +1,10 @@
-# Egg Timer — Voice Assistant
+# egg, exactly. — Voice Assistant
 
-Planned voice assistant variant of my egg timer series. This repository is a placeholder: no code has been written yet.
+Hands-free voice assistant variant of my **egg, exactly.** timer series.
 
 ## Status
 
-Planned — this repository is a placeholder with standard scaffolding only. No code yet.
+Implemented with a zero-dependency intent parser and voice dialog state machine, a standalone Web Speech API browser UI (with text-command fallback and looping Web Audio chime), Alexa and Google Actions intent schemas, a Node.js webhook server, and automated unit tests.
 
 ## Pages
 

@@ -95,7 +95,13 @@ export function createAppServer(options = {}) {
   const sessionStore = new SessionStore();
 
   return http.createServer(async (req, res) => {
-    const url = new URL(req.url ?? '/', 'http://127.0.0.1');
+    let url;
+    try {
+      url = new URL(req.url ?? '/', 'http://127.0.0.1');
+    } catch {
+      sendJson(res, 400, { error: 'Invalid request target' });
+      return;
+    }
 
     if (req.method === 'GET' && url.pathname === '/health') {
       sendJson(res, 200, { status: 'ok', service: 'egg-timer-voice' });

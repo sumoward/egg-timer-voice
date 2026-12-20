@@ -1,0 +1,145 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "egg exactly",
+      "types": [
+        {
+          "name": "DonenessType",
+          "values": [
+            {
+              "id": "soft",
+              "name": {
+                "value": "soft",
+                "synonyms": ["soft boiled", "runny", "dippy", "six minute"]
+              }
+            },
+            {
+              "id": "medium",
+              "name": {
+                "value": "medium",
+                "synonyms": ["medium boiled", "jammy", "eight minute"]
+              }
+            },
+            {
+              "id": "hard",
+              "name": {
+                "value": "hard",
+                "synonyms": ["hard boiled", "firm", "well done", "eleven minute"]
+              }
+            }
+          ]
+        }
+      ],
+      "intents": [
+        {
+          "name": "StartEggIntent",
+          "slots": [
+            {
+              "name": "doneness",
+              "type": "DonenessType"
+            }
+          ],
+          "samples": [
+            "{doneness}",
+            "{doneness} egg",
+            "{doneness} eggs",
+            "{doneness} boiled",
+            "start {doneness}",
+            "start {doneness} egg",
+            "start a {doneness} egg",
+            "boil a {doneness} egg",
+            "set a {doneness} egg timer"
+          ]
+        },
+        {
+          "name": "StartIceBathIntent",
+          "slots": [],
+          "samples": [
+            "ice bath",
+            "start ice bath",
+            "start the ice bath",
+            "begin ice bath",
+            "start two minute ice bath",
+            "cool the eggs",
+            "cold water bath"
+          ]
+        },
+        {
+          "name": "TimeRemainingIntent",
+          "slots": [],
+          "samples": [
+            "how much time left",
+            "how much time is left",
+            "how long left",
+            "time left",
+            "time remaining",
+            "check timer",
+            "status"
+          ]
+        },
+        {
+          "name": "PauseTimerIntent",
+          "slots": [],
+          "samples": [
+            "pause",
+            "pause timer",
+            "pause the egg timer",
+            "hold on"
+          ]
+        },
+        {
+          "name": "ResumeTimerIntent",
+          "slots": [],
+          "samples": [
+            "resume",
+            "resume timer",
+            "continue",
+            "unpause"
+          ]
+        },
+        {
+          "name": "CancelTimerIntent",
+          "slots": [],
+          "samples": [
+            "cancel",
+            "cancel timer",
+            "reset timer",
+            "stop cooking",
+            "never mind"
+          ]
+        },
+        {
+          "name": "StopAlarmIntent",
+          "slots": [],
+          "samples": [
+            "stop alarm",
+            "stop the alarm",
+            "silence alarm",
+            "dismiss alarm",
+            "quiet"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": []
+        }
+      ]
+    }
+  }
+}

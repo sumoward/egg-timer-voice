@@ -1,0 +1,23 @@
+{
+  "name": "egg-timer-voice",
+  "version": "1.0.0",
+  "description": "Hands-free voice assistant egg timer (egg, exactly.) with Web Speech UI and Alexa/Google webhook fulfillment.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "node scripts/lint.js",
+    "test": "node --test test/*.test.js",
+    "check": "npm run lint && npm test"
+  },
+  "keywords": [
+    "egg-timer",
+    "voice-assistant",
+    "web-speech-api",
+    "alexa-skill",
+    "google-actions"
+  ]
+}

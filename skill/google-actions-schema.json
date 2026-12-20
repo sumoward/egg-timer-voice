@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "invocation": "egg exactly",
+  "locale": "en-US",
+  "types": {
+    "Doneness": {
+      "synonym": {
+        "entities": {
+          "soft": {
+            "synonyms": ["soft", "soft boiled", "runny", "dippy", "6 minutes"]
+          },
+          "medium": {
+            "synonyms": ["medium", "medium boiled", "jammy", "8 minutes"]
+          },
+          "hard": {
+            "synonyms": ["hard", "hard boiled", "firm", "well done", "11 minutes"]
+          }
+        }
+      }
+    }
+  },
+  "intents": [
+    {
+      "name": "start_egg",
+      "parameters": [
+        {
+          "name": "doneness",
+          "type": "Doneness"
+        }
+      ],
+      "trainingPhrases": [
+        "soft boiled",
+        "start medium egg",
+        "hard",
+        "boil a ($doneness 'soft') egg",
+        "start ($doneness 'medium') egg timer"
+      ],
+      "webhookHandler": "start_egg"
+    },
+    {
+      "name": "start_ice_bath",
+      "trainingPhrases": [
+        "start ice bath",
+        "ice bath",
+        "start the 2 minute ice bath",
+        "cool the eggs"
+      ],
+      "webhookHandler": "start_ice_bath"
+    },
+    {
+      "name": "time_remaining",
+      "trainingPhrases": [
+        "how much time left",
+        "time remaining",
+        "check timer",
+        "how long is left"
+      ],
+      "webhookHandler": "time_remaining"
+    },
+    {
+      "name": "pause_timer",
+      "trainingPhrases": ["pause", "pause timer", "hold on"],
+      "webhookHandler": "pause_timer"
+    },
+    {
+      "name": "resume_timer",
+      "trainingPhrases": ["resume", "resume timer", "continue"],
+      "webhookHandler": "resume_timer"
+    },
+    {
+      "name": "cancel_timer",
+      "trainingPhrases": ["cancel", "cancel timer", "reset", "stop cooking"],
+      "webhookHandler": "cancel_timer"
+    },
+    {
+      "name": "stop_alarm",
+      "trainingPhrases": ["stop alarm", "silence alarm", "quiet", "dismiss"],
+      "webhookHandler": "stop_alarm"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import test from 'node:test';
 import { PHASES } from '../src/constants.js';
 import { createAppServer } from '../src/server.js';
 import {
+  SessionStore,
   handleAlexaRequest,
   handleGenericUtterance,
   handleGoogleRequest,
@@ -137,6 +138,67 @@ test('Generic utterance webhook isolates state by sessionId', () => {
   );
   assert.equal(a.state.preset, 'soft');
   assert.equal(b.state.preset, 'hard');
+});
+
+test('Alexa and Dialogflow webhooks persist timers across sessions via SessionStore', () => {
+  const clock = createClock(1_200_000);
+  const store = new SessionStore({ maxEntries: 2, ttlMs: 60_000 });
+
+  // Alexa starts in session 1, then checks remaining time in session 2 without sessionAttributes
+  handleAlexaRequest(
+    {
+      context: { System: { user: { userId: 'amzn1.user.1' } } },
+      request: {
+        type: 'IntentRequest',
+        intent: { name: 'StartEggIntent', slots: { doneness: { value: 'soft' } } },
+      },
+    },
+    { store, now: clock.now },
+  );
+  clock.advance(30_000);
+  const alexaStatus = handleAlexaRequest(
+    {
+      context: { System: { user: { userId: 'amzn1.user.1' } } },
+      request: {
+        type: 'IntentRequest',
+        intent: { name: 'TimeRemainingIntent' },
+      },
+    },
+    { store, now: clock.now },
+  );
+  assert.match(alexaStatus.response.outputSpeech.text, /5 minutes and 30 seconds left/i);
+
+  // Dialogflow sends string session names across turns
+  const dfSession = 'projects/egg-timer/agent/sessions/df-123';
+  handleGoogleRequest(
+    {
+      session: dfSession,
+      queryResult: { queryText: 'start medium egg' },
+    },
+    { store, now: clock.now },
+  );
+  clock.advance(20_000);
+  const dfStatus = handleGoogleRequest(
+    {
+      session: dfSession,
+      queryResult: { queryText: 'how much time left' },
+    },
+    { store, now: clock.now },
+  );
+  assert.match(dfStatus.fulfillmentText, /7 minutes and 40 seconds left/i);
+
+  // SessionStore bounds capacity and skips idle no-op sessions
+  handleGenericUtterance(
+    { sessionId: 'noop-user', utterance: 'hello there' },
+    { store, now: clock.now },
+  );
+  assert.equal(store.size, 2);
+
+  handleGenericUtterance(
+    { sessionId: 'third-user', utterance: 'hard' },
+    { store, now: clock.now },
+  );
+  assert.equal(store.size, 2);
 });
 
 test('HTTP server serves static UI, health check, and webhook endpoints', async () => {

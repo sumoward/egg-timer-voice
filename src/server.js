@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  SessionStore,
   handleAlexaRequest,
   handleGenericUtterance,
   handleGoogleRequest,
@@ -91,7 +92,7 @@ async function serveStatic(reqPath, rootDir, res) {
 export function createAppServer(options = {}) {
   const rootDir = path.resolve(options.rootDir ?? DEFAULT_ROOT);
   const now = typeof options.now === 'function' ? options.now : () => Date.now();
-  const sessionStore = new Map();
+  const sessionStore = new SessionStore();
 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://127.0.0.1');
@@ -105,11 +106,19 @@ export function createAppServer(options = {}) {
       try {
         const body = await readJsonBody(req);
         if (url.pathname === '/webhook/alexa') {
-          sendJson(res, 200, handleAlexaRequest(body, { now }));
+          sendJson(
+            res,
+            200,
+            handleAlexaRequest(body, { store: sessionStore, now }),
+          );
           return;
         }
         if (url.pathname === '/webhook/google') {
-          sendJson(res, 200, handleGoogleRequest(body, { now }));
+          sendJson(
+            res,
+            200,
+            handleGoogleRequest(body, { store: sessionStore, now }),
+          );
           return;
         }
         if (url.pathname === '/webhook/utterance') {

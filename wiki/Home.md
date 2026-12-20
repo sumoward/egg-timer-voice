@@ -1,11 +1,13 @@
-# egg, exactly. — Voice Assistant
+# Egg, exactly — Voice Assistant
 
-Hands-free voice assistant variant of my **egg, exactly.** timer series.
-
-## Status
-
-Implemented with a zero-dependency intent parser and voice dialog state machine, a standalone Web Speech API browser UI (with text-command fallback and looping Web Audio chime), Alexa and Google Actions intent schemas, a Node.js webhook server, and automated unit tests.
+A browser voice/text timer with spoken replies and a looping browser chime. The same dialogue logic also serves local voice integrations through webhook adapters.
 
 ## Pages
 
-- [AI Lessons Learned](AI-Lessons-Learned)
+- [Setup and Build](https://github.com/sumoward/egg-timer-voice/wiki/Setup-and-Build) — Install prerequisites and build or run from source.
+- [Topics and Structure](https://github.com/sumoward/egg-timer-voice/wiki/Topics-and-Structure) — Follow the timer through the main components.
+- [Usage](https://github.com/sumoward/egg-timer-voice/wiki/Usage) — Run the timer and start the ice bath.
+- [Testing](https://github.com/sumoward/egg-timer-voice/wiki/Testing) — See the checks and what was not verified.
+- [AI Lessons Learned](https://github.com/sumoward/egg-timer-voice/wiki/AI-Lessons-Learned) — Read what CI, review and platform constraints taught the agent.
+
+[Source repository](https://github.com/sumoward/egg-timer-voice)

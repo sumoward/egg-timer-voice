@@ -43,22 +43,7 @@ export function parseUtterance(raw) {
     };
   }
 
-  // Ice bath (explicitly user-started, never automatic)
-  if (
-    /\b(ice\s*bath|icebath|cold\s*bath|cold\s*water|cold\s*plunge|plunge|cool\s*(the\s*)?eggs?|chill\s*(the\s*)?eggs?|2\s*min(ute)?s?\s*(ice|cold|cool)?|two\s*min(ute)?s?\s*(ice|cold|cool)?)\b/.test(
-      normalized,
-    )
-  ) {
-    return {
-      intent: INTENTS.START_ICE_BATH,
-      preset: null,
-      confidence: 0.95,
-      normalized,
-      raw,
-    };
-  }
-
-  // Cancel / reset
+  // Cancel / reset (checked before ice bath so "stop the ice bath" cancels instead of restarting)
   if (
     /\b(cancel|reset|abort|clear|never\s*mind|nevermind|forget\s*it)\b/.test(
       normalized,
@@ -115,6 +100,21 @@ export function parseUtterance(raw) {
       intent: INTENTS.TIME_LEFT,
       preset: null,
       confidence: 0.93,
+      normalized,
+      raw,
+    };
+  }
+
+  // Ice bath (explicitly user-started, never automatic)
+  if (
+    /\b(ice\s*bath|icebath|cold\s*bath|cold\s*water|cold\s*plunge|plunge|cool\s*(the\s*)?eggs?|chill\s*(the\s*)?eggs?|2\s*min(ute)?s?\s*(ice|cold|cool)?|two\s*min(ute)?s?\s*(ice|cold|cool)?)\b/.test(
+      normalized,
+    )
+  ) {
+    return {
+      intent: INTENTS.START_ICE_BATH,
+      preset: null,
+      confidence: 0.95,
       normalized,
       raw,
     };

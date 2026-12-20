@@ -53,6 +53,16 @@ test('parseUtterance handles natural synonyms and variations', () => {
   assert.equal(parseUtterance('   ').intent, INTENTS.UNKNOWN);
 });
 
+test('parseUtterance prioritizes timer controls over ice bath start', () => {
+  assert.equal(parseUtterance('pause the ice bath').intent, INTENTS.PAUSE);
+  assert.equal(parseUtterance('resume the ice bath').intent, INTENTS.RESUME);
+  assert.equal(parseUtterance('stop the ice bath').intent, INTENTS.CANCEL);
+  assert.equal(
+    parseUtterance('how much time left in the ice bath').intent,
+    INTENTS.TIME_LEFT,
+  );
+});
+
 test('formatDurationClock and formatDurationSpoken format edge cases cleanly', () => {
   assert.equal(formatDurationClock(360_000), '06:00');
   assert.equal(formatDurationClock(480_000), '08:00');

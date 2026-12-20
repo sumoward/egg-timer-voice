@@ -63,7 +63,8 @@ export function parseUtterance(raw) {
 
   // Pause
   if (
-    /\b(pause|hold\s*on|wait|freeze)\b/.test(normalized) &&
+    (/\b(pause|hold\s*on|freeze)\b/.test(normalized) ||
+      /^wait(\s+(a\s+)?(sec|second|moment))?$/.test(normalized)) &&
     !/\b(unpause|resume|continue)\b/.test(normalized)
   ) {
     return {

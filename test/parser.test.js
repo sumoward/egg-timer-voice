@@ -61,6 +61,8 @@ test('parseUtterance prioritizes timer controls over ice bath start', () => {
     parseUtterance('how much time left in the ice bath').intent,
     INTENTS.TIME_LEFT,
   );
+  assert.equal(parseUtterance('wait').intent, INTENTS.PAUSE);
+  assert.equal(parseUtterance('wait two minutes').intent, INTENTS.START_ICE_BATH);
 });
 
 test('formatDurationClock and formatDurationSpoken format edge cases cleanly', () => {

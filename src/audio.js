@@ -73,12 +73,19 @@ export class AlarmChime {
 }
 
 export class VoiceSpeaker {
-  constructor() {
+  constructor(options = {}) {
     this.enabled = true;
+    this._speaking = false;
+    this._onStart = typeof options.onStart === 'function' ? options.onStart : null;
+    this._onEnd = typeof options.onEnd === 'function' ? options.onEnd : null;
   }
 
   isSupported() {
     return typeof window !== 'undefined' && 'speechSynthesis' in window;
+  }
+
+  isSpeaking() {
+    return this._speaking;
   }
 
   speak(text) {
@@ -90,13 +97,39 @@ export class VoiceSpeaker {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.rate = 1.02;
       utterance.pitch = 1.0;
+      const finish = () => {
+        if (this._speaking) {
+          this._speaking = false;
+          if (this._onEnd) {
+            this._onEnd();
+          }
+        }
+      };
+      utterance.onstart = () => {
+        this._speaking = true;
+        if (this._onStart) {
+          this._onStart();
+        }
+      };
+      utterance.onend = finish;
+      utterance.onerror = finish;
+      this._speaking = true;
+      if (this._onStart) {
+        this._onStart();
+      }
       window.speechSynthesis.speak(utterance);
     } catch {
-      // Ignore speech synthesis errors in restricted environments
+      this._speaking = false;
     }
   }
 
   stop() {
+    if (this._speaking) {
+      this._speaking = false;
+      if (this._onEnd) {
+        this._onEnd();
+      }
+    }
     if (!this.isSupported()) {
       return;
     }

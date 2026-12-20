@@ -9,7 +9,46 @@ const dialog = new EggTimerDialog({
   now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()),
 });
 const chime = new AlarmChime();
-const speaker = new VoiceSpeaker();
+
+let recognition = null;
+let isListening = false;
+let continuousMode = false;
+let suppressRecognition = false;
+let resumeListeningTimer = null;
+
+const speaker = new VoiceSpeaker({
+  onStart: () => {
+    suppressRecognition = true;
+    if (resumeListeningTimer !== null) {
+      clearTimeout(resumeListeningTimer);
+      resumeListeningTimer = null;
+    }
+    if (recognition && isListening) {
+      try {
+        recognition.abort();
+      } catch {
+        // Ignore abort race
+      }
+    }
+  },
+  onEnd: () => {
+    if (resumeListeningTimer !== null) {
+      clearTimeout(resumeListeningTimer);
+    }
+    resumeListeningTimer = setTimeout(() => {
+      suppressRecognition = false;
+      resumeListeningTimer = null;
+      if (continuousMode && recognition && !isListening) {
+        try {
+          recognition.continuous = true;
+          recognition.start();
+        } catch {
+          // Ignore restart race
+        }
+      }
+    }, 350);
+  },
+});
 
 const els = {
   phasePill: document.getElementById('phase-pill'),
@@ -34,10 +73,6 @@ const els = {
 
 const SpeechRecognitionCtor =
   window.SpeechRecognition || window.webkitSpeechRecognition || null;
-
-let recognition = null;
-let isListening = false;
-let continuousMode = false;
 
 function appendLog(role, text) {
   const entry = document.createElement('div');
@@ -185,6 +220,9 @@ function setupSpeechRecognition() {
   };
 
   recognition.onresult = (event) => {
+    if (suppressRecognition || speaker.isSpeaking()) {
+      return;
+    }
     let interim = '';
     for (let i = event.resultIndex; i < event.results.length; i += 1) {
       const transcript = event.results[i][0].transcript;
@@ -214,14 +252,14 @@ function setupSpeechRecognition() {
 
   recognition.onend = () => {
     updateListeningUi(false);
-    if (continuousMode) {
+    if (continuousMode && !suppressRecognition && !speaker.isSpeaking()) {
       try {
         recognition.continuous = true;
         recognition.start();
       } catch {
         // Ignore rapid restart race
       }
-    } else {
+    } else if (!suppressRecognition) {
       setBanner('Voice ready. Click Push to talk (or press V) to speak a command.', 'ready');
     }
   };

@@ -52,7 +52,7 @@ When cooking completes, the browser UI plays a looping Web Audio chime and annou
 The included Node.js server (`src/server.js`) exposes three JSON webhook routes alongside the static UI:
 
 - `POST /webhook/alexa` — Alexa Skills Kit (ASK) v1.0 fulfillment (`LaunchRequest`, `IntentRequest`, `SessionEndedRequest`), matching [`skill/alexa-interaction-model.json`](skill/alexa-interaction-model.json).
-- `POST /webhook/google` — Google Conversational Actions / Dialogflow fulfillment, matching [`skill/google-actions-schema.json`](skill/google-actions-schema.json).
+- `POST /webhook/google` — legacy Google Conversational Actions / Dialogflow-format demo, matching [`skill/google-actions-schema.json`](skill/google-actions-schema.json). Google retired [Conversational Actions](https://developers.google.com/assistant/ca-sunset); this is not a publishable Google Assistant integration.
 - `POST /webhook/utterance` — Generic `{ "sessionId": "...", "utterance": "..." }` endpoint for local voice bridges or Home Assistant integrations.
 - `GET /health` — Health check endpoint.
 
@@ -70,7 +70,7 @@ I want to be upfront about what works out of the box and where browser or voice-
 
 - **Web Speech Recognition browser support**: `SpeechRecognition` / `webkitSpeechRecognition` is supported in Chromium-based browsers and Safari (over `https://` or `http://localhost` / `http://127.0.0.1`), and is unavailable in Firefox and headless environments. When unavailable or if microphone permission is denied, the UI automatically falls back to the text-command input and quick utterance buttons.
 - **Browser audio autoplay & background tabs**: Web Audio chimes require an initial user interaction to unlock `AudioContext`, and mobile browsers may suspend background tabs completely. Deadlines stay accurate once the tab is active again, but a suspended browser tab cannot guarantee an audible alarm in the background.
-- **Smart-speaker deployment**: The Alexa and Google schemas and webhook handlers are ready to run locally or behind an HTTPS tunnel, but publishing a live Alexa skill or Google Action still requires registering the interaction model in the respective developer console and hosting the webhook over HTTPS. Standard conversational webhooks also cannot push an unsolicited chime after a session ends without integrating platform-specific timer APIs.
+- **Smart-speaker deployment**: The webhook server is a local demo; do not expose it publicly as-is. Before submitting an Alexa skill, use an ASK-compatible endpoint with request signature, timestamp and skill-ID validation, register the interaction model, and test the reminder behavior on a device. A conversational response cannot send an unsolicited completion chime after the session ends.
 
 ## Documentation
 

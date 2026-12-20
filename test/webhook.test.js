@@ -238,6 +238,12 @@ test('HTTP server serves static UI, health check, and webhook endpoints', async 
       body: '{not-valid-json',
     });
     assert.equal(badJsonRes.status, 400);
+
+    const gitRes = await fetch(`${baseUrl}/.git/HEAD`);
+    assert.equal(gitRes.status, 404);
+
+    const serverSrcRes = await fetch(`${baseUrl}/src/server.js`);
+    assert.equal(serverSrcRes.status, 404);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

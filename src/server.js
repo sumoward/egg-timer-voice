@@ -62,10 +62,27 @@ function sendJson(res, statusCode, payload) {
   res.end(body);
 }
 
+const PUBLIC_FILES = new Set([
+  '/index.html',
+  '/styles.css',
+  '/src/app.js',
+  '/src/audio.js',
+  '/src/constants.js',
+  '/src/dialog.js',
+  '/src/parser.js',
+  '/skill/alexa-interaction-model.json',
+  '/skill/google-actions-schema.json',
+  '/docs/voice-ready.png',
+]);
+
 async function serveStatic(reqPath, rootDir, res) {
   const cleanPath = reqPath === '/' ? '/index.html' : reqPath;
+  if (!PUBLIC_FILES.has(cleanPath)) {
+    sendJson(res, 404, { error: 'Not found' });
+    return;
+  }
   const resolved = path.resolve(rootDir, `.${cleanPath}`);
-  if (!resolved.startsWith(rootDir)) {
+  if (!resolved.startsWith(`${rootDir}${path.sep}`)) {
     sendJson(res, 403, { error: 'Forbidden' });
     return;
   }
